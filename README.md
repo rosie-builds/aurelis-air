@@ -30,13 +30,13 @@ Everything runs in the browser: bookings, the loyalty demo account, language and
 
 ## Screenshots
 
-| Home | Destinations |
+| Home | Search results |
 | --- | --- |
-| ![Home](screenshots/01-home.png) | ![Destinations](screenshots/02-destinations.png) |
+| ![Home](screenshots/01-home.png) | ![Search results](screenshots/02-search-results.png) |
 
-| Route map | Search results |
+| Route map | Booking confirmation |
 | --- | --- |
-| ![Route map](screenshots/03-route-map.png) | ![Search results](screenshots/04-search-results.png) |
+| ![Route map](screenshots/03-route-map.png) | ![Confirmation](screenshots/04-confirmation.png) |
 
 ![Boarding pass](screenshots/05-boarding-pass.png)
 

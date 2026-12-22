@@ -55,6 +55,21 @@ export default function MapCanvas({
 
   const visibleAirports = AIRPORTS.filter((a) => (region && region !== 'all' ? a.region === region : true))
 
+  // Greedy label declutter: hubs first, then skip any label that would collide.
+  const labelled = new Set<string>()
+  if (showLabels) {
+    const boxes: { x1: number; y1: number; x2: number; y2: number }[] = []
+    const ordered = [...visibleAirports].sort((a, b) => (b.hub ? 1 : 0) - (a.hub ? 1 : 0))
+    for (const a of ordered) {
+      const p = project(a.lat, a.lon)
+      const w = L(a.city).length * 5.6 + 6
+      const box = { x1: p.x + 4, y1: p.y - 5.5, x2: p.x + 4 + w, y2: p.y + 5.5 }
+      if (boxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2))) continue
+      boxes.push(box)
+      labelled.add(a.code)
+    }
+  }
+
   return (
     <div className="map-wrap">
       <svg className="map-svg" viewBox={`0 0 ${WORLD_W} ${WORLD_H}`} style={{ maxHeight: height }} role="img" aria-label={t('map.title')}>
@@ -101,8 +116,8 @@ export default function MapCanvas({
             >
               {isHub && <circle cx={p.x} cy={p.y} r={12} fill="url(#glow)" />}
               <circle cx={p.x} cy={p.y} r={isHub ? 3.2 : 2} className={isHub ? 'map-hub' : 'map-dot'} />
-              {showLabels && (
-                <text className="map-label" x={p.x + 5} y={p.y + 2.6} style={{ opacity: hover === a.code || isHub ? 1 : 0.6 }}>
+              {showLabels && (labelled.has(a.code) || hover === a.code) && (
+                <text className="map-label" x={p.x + 5} y={p.y + 2.6} style={{ opacity: hover === a.code ? 1 : isHub ? 0.95 : 0.62 }}>
                   {L(a.city)}
                 </text>
               )}
